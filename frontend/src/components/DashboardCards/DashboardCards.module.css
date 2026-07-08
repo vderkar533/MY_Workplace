@@ -1,0 +1,14 @@
+.card {
+  height: 100%;
+}
+
+.icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 8px;
+  background: #fee2e2;
+  color: #c21a22;
+  font-size: 1.35rem;
+}

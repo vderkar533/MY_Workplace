@@ -1,0 +1,240 @@
+.page {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.4s ease;
+}
+
+/* Dark theme background */
+.page.dark {
+  background-color: #090b0f;
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(227, 30, 36, 0.1) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(227, 30, 36, 0.05) 0px, transparent 50%);
+}
+
+.page.dark::before {
+  content: '';
+  position: absolute;
+  width: 450px;
+  height: 450px;
+  background: radial-gradient(circle, rgba(227, 30, 36, 0.05) 0%, transparent 70%);
+  top: 10%;
+  left: 5%;
+  border-radius: 50%;
+  filter: blur(40px);
+  pointer-events: none;
+  animation: floatLarge 16s infinite alternate ease-in-out;
+}
+
+/* Light theme background */
+.page.light {
+  background-color: #f1f5f9;
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(227, 30, 36, 0.08) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(227, 30, 36, 0.04) 0px, transparent 50%);
+}
+
+.page.light::before {
+  content: '';
+  position: absolute;
+  width: 450px;
+  height: 450px;
+  background: radial-gradient(circle, rgba(227, 30, 36, 0.04) 0%, transparent 70%);
+  top: 10%;
+  left: 5%;
+  border-radius: 50%;
+  filter: blur(40px);
+  pointer-events: none;
+  animation: floatLarge 16s infinite alternate ease-in-out;
+}
+
+@keyframes floatLarge {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(50px, 40px) scale(1.15); }
+}
+
+/* Shared wrap container */
+.wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(360px, 440px);
+  width: min(1080px, 100%);
+  min-height: 620px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  animation: fadeIn 0.8s ease-out;
+  z-index: 1;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Panel transitions */
+.panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 54px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s ease;
+}
+
+/* Dark mode panel */
+.page.dark .panel {
+  background-color: #111827;
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.page.dark .panel::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(227, 30, 36, 0.06) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+/* Light mode panel */
+.page.light .panel {
+  background-color: #e2e8f0;
+  border-right: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.page.light .panel::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(227, 30, 36, 0.05) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+/* Text color overrides */
+.page.light .panel h1 {
+  color: #0f172a !important;
+}
+
+.page.light .panel p {
+  color: #475569 !important;
+}
+
+.page.dark .panel h1 {
+  color: #ffffff !important;
+}
+
+.page.dark .panel p {
+  color: #94a3b8 !important;
+}
+
+/* Sign-in panel stays as is */
+.signinPanel {
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+}
+
+.logo {
+  width: 180px;
+  height: 180px;
+  margin-bottom: 24px;
+  object-fit: contain;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 6px solid rgba(227, 30, 36, 0.15);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.logo:hover {
+  transform: scale(1.06);
+}
+
+/* Pills dark */
+.page.dark .pill {
+  display: inline-flex;
+  margin-bottom: 8px;
+  padding: 6px 12px;
+  border: 1px solid rgba(227, 30, 36, 0.35);
+  border-radius: 999px;
+  background: rgba(227, 30, 36, 0.15);
+  color: #fecaca;
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  cursor: default;
+}
+
+.page.dark .pill:hover {
+  background: rgba(227, 30, 36, 0.25);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(227, 30, 36, 0.25);
+}
+
+/* Pills light */
+.page.light .pill {
+  display: inline-flex;
+  margin-bottom: 8px;
+  padding: 6px 12px;
+  border: 1px solid rgba(227, 30, 36, 0.25);
+  border-radius: 999px;
+  background: #ffffff;
+  color: #b91c1c;
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  cursor: default;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.page.light .pill:hover {
+  background: rgba(227, 30, 36, 0.05);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(227, 30, 36, 0.1);
+}
+
+.card {
+  width: 100%;
+  padding: 34px;
+  border: 0;
+  box-shadow: none;
+}
+
+@media (max-width: 900px) {
+  .wrap {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .signinPanel {
+    border-top: 1px solid #e2e8f0;
+  }
+
+  .panel,
+  .card {
+    padding: 36px;
+  }
+}
+
+/* Hide default Edge reveal and clear button to avoid duplicate toggles */
+.page :global(input::-ms-reveal),
+.page :global(input::-ms-clear) {
+  display: none;
+}

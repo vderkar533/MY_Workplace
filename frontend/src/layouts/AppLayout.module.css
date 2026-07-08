@@ -1,0 +1,35 @@
+.shell {
+  display: flex;
+  min-height: 100vh;
+  background: #f8fafc;
+}
+
+.main {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  margin-left: 270px;
+}
+
+.content {
+  flex: 1;
+  width: 100%;
+  padding: 18px 20px 12px;
+}
+
+@media (max-width: 900px) {
+  .main {
+    margin-left: 80px;
+  }
+
+  .content {
+    padding: 14px;
+  }
+}
+
+@media (max-width: 600px) {
+  .main {
+    margin-left: 0;
+  }
+}

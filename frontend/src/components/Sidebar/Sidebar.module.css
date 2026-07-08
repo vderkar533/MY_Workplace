@@ -1,0 +1,161 @@
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 270px;
+  height: 100vh;
+  background: #0f172a;
+  border-right: 1px solid #1e293b;
+  overflow-y: auto;
+  z-index: 100;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 70px;
+  padding: 0 18px;
+}
+
+.logo {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+}
+
+.brandText {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.brandText strong {
+  font-size: 1.15rem;
+  color: #ffffff;
+}
+
+.brandText span {
+  color: #94a3b8;
+  font-size: 0.7rem;
+}
+
+.nav {
+  padding: 16px;
+}
+
+.sectionTitle {
+  margin: 20px 0 12px;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  height: 46px;
+  padding: 0 16px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  text-decoration: none;
+  color: #94a3b8;
+  background: transparent;
+  transition: all 0.25s ease;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.button svg {
+  font-size: 18px;
+}
+
+.button:hover {
+  background: #1e293b;
+  color: #ffffff;
+  transform: translateX(4px);
+}
+
+.active {
+  background: #c21a22;
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(194, 26, 34, 0.3);
+}
+
+.backdrop {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .sidebar {
+    width: 80px;
+  }
+
+  .brand {
+    justify-content: center;
+    padding: 0;
+  }
+
+  .brandText,
+  .sectionTitle,
+  .button span {
+    display: none;
+  }
+
+  .button {
+    justify-content: center;
+    padding: 0;
+  }
+
+  .button svg {
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 600px) {
+  .backdrop {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(15, 23, 42, 0.4);
+    backdrop-filter: blur(4px);
+    z-index: 99;
+  }
+
+  .sidebar {
+    width: 270px !important;
+    transform: translateX(-100%);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .mobileOpen {
+    transform: translateX(0) !important;
+  }
+
+  .brandText,
+  .sectionTitle,
+  .button span {
+    display: flex !important;
+  }
+  
+  .brand {
+    justify-content: flex-start !important;
+    padding: 0 18px !important;
+  }
+
+  .button {
+    justify-content: flex-start !important;
+    padding: 0 16px !important;
+  }
+
+  .button svg {
+    font-size: 18px !important;
+  }
+}
